@@ -170,3 +170,307 @@ ModuleNotFoundError: For `predict_video` function `ffmpeg` needs to be installed
 2025-06-06 18:17:47 - INFO - test_and_cut_video.py:287 - --- Starting processing for video: /Users/zg/.mounty/160-8T/可用5.19/已考/未命名文件夹/【乔布斯】2007年iPhone发布会 完整版 - 爱学习的小刚子.mp4 ---
 2025-06-06 18:17:47 - INFO - test_and_cut_video.py:302 - Total frames in 【乔布斯】2007年iPhone发布会 完整版 - 爱学习的小刚子.mp4: 118957
 2025-06-06 18:17:47 - INFO - test_and_cut_video.py:52 - Running TransNetV2 inference on: /Users/zg/.mounty/160-8T/可用5.19/已考/未命名文件夹/【乔布斯】2007年iPhone发布会 完整版 - 爱学习的小刚子.mp4
+2025-06-06 18:23:45 - INFO - test_and_cut_video.py:371 - Script started.
+2025-06-06 18:23:45 - INFO - test_and_cut_video.py:372 - Arguments: Namespace(input_source='/Users/zg/.mounty/160-8T/未命名文件夹', transnet_script='/Users/zg/PycharmProjects/TransNetV2/inference/transnetv2.py', model_dir='/Users/zg/PycharmProjects/TransNetV2/inference/transnetv2-weights', output_dir='./r', log_file='my_processing_log.txt')
+2025-06-06 18:23:45 - INFO - test_and_cut_video.py:38 - Searching for video files in: /Users/zg/.mounty/160-8T/未命名文件夹
+2025-06-06 18:23:45 - INFO - test_and_cut_video.py:43 - Found 1 video file(s).
+2025-06-06 18:23:45 - INFO - test_and_cut_video.py:405 - Processing 1 video(s)...
+2025-06-06 18:23:45 - INFO - test_and_cut_video.py:287 - --- Starting processing for video: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 ---
+2025-06-06 18:23:45 - INFO - test_and_cut_video.py:295 - Created processing/output directory for this video: ./r/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph
+2025-06-06 18:23:45 - INFO - test_and_cut_video.py:302 - Total frames in 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4: 4513
+2025-06-06 18:23:45 - INFO - test_and_cut_video.py:52 - Running TransNetV2 inference on: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4
+2025-06-06 18:24:17 - INFO - test_and_cut_video.py:75 - TransNetV2 inference successful for 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4.
+2025-06-06 18:24:17 - ERROR - test_and_cut_video.py:93 - Scenes file not found after inference: ./r/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.scenes.txt
+2025-06-06 18:24:17 - ERROR - test_and_cut_video.py:310 - Failed to get scenes file for /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4. Skipping this video.
+2025-06-06 18:24:17 - INFO - test_and_cut_video.py:414 - All processing complete.
+2025-06-06 18:26:30 - INFO - test_and_cut_video.py:364 - Script started.
+2025-06-06 18:26:30 - INFO - test_and_cut_video.py:365 - Arguments: Namespace(input_source='/Users/zg/.mounty/160-8T/未命名文件夹', transnet_script='/Users/zg/PycharmProjects/TransNetV2/inference/transnetv2.py', model_dir='/Users/zg/PycharmProjects/TransNetV2/inference/transnetv2-weights', output_dir='./r', log_file='my_processing_log.txt')
+2025-06-06 18:26:30 - INFO - test_and_cut_video.py:39 - Searching for video files in: /Users/zg/.mounty/160-8T/未命名文件夹
+2025-06-06 18:26:30 - INFO - test_and_cut_video.py:44 - Found 1 video file(s).
+2025-06-06 18:26:30 - INFO - test_and_cut_video.py:395 - Processing 1 video(s)...
+2025-06-06 18:26:30 - INFO - test_and_cut_video.py:286 - --- Starting processing for video: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 ---
+2025-06-06 18:26:30 - INFO - test_and_cut_video.py:298 - Total frames in 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4: 4513
+2025-06-06 18:26:30 - INFO - test_and_cut_video.py:53 - Running TransNetV2 inference on: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4
+2025-06-06 18:26:34 - INFO - test_and_cut_video.py:72 - TransNetV2 inference successful for 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 (exit code 0).
+2025-06-06 18:26:34 - ERROR - test_and_cut_video.py:124 - Scenes file not found in working directory (./r/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.scenes.txt) nor in original video directory (/Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.scenes.txt).
+2025-06-06 18:26:34 - ERROR - test_and_cut_video.py:303 - Failed to get scenes file for /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4. Skipping this video.
+2025-06-06 18:26:34 - INFO - test_and_cut_video.py:402 - All processing complete.
+2025-06-06 18:26:39 - INFO - test_and_cut_video.py:364 - Script started.
+2025-06-06 18:26:39 - INFO - test_and_cut_video.py:365 - Arguments: Namespace(input_source='/Users/zg/.mounty/160-8T/未命名文件夹', transnet_script='/Users/zg/PycharmProjects/TransNetV2/inference/transnetv2.py', model_dir='/Users/zg/PycharmProjects/TransNetV2/inference/transnetv2-weights', output_dir='./r', log_file='my_processing_log.txt')
+2025-06-06 18:26:39 - INFO - test_and_cut_video.py:39 - Searching for video files in: /Users/zg/.mounty/160-8T/未命名文件夹
+2025-06-06 18:26:39 - INFO - test_and_cut_video.py:44 - Found 1 video file(s).
+2025-06-06 18:26:39 - INFO - test_and_cut_video.py:395 - Processing 1 video(s)...
+2025-06-06 18:26:39 - INFO - test_and_cut_video.py:286 - --- Starting processing for video: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 ---
+2025-06-06 18:26:39 - INFO - test_and_cut_video.py:298 - Total frames in 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4: 4513
+2025-06-06 18:26:39 - INFO - test_and_cut_video.py:53 - Running TransNetV2 inference on: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4
+2025-06-06 18:26:42 - INFO - test_and_cut_video.py:72 - TransNetV2 inference successful for 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 (exit code 0).
+2025-06-06 18:26:42 - ERROR - test_and_cut_video.py:124 - Scenes file not found in working directory (./r/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.scenes.txt) nor in original video directory (/Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.scenes.txt).
+2025-06-06 18:26:42 - ERROR - test_and_cut_video.py:303 - Failed to get scenes file for /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4. Skipping this video.
+2025-06-06 18:26:42 - INFO - test_and_cut_video.py:402 - All processing complete.
+2025-06-06 18:28:15 - INFO - test_and_cut_video.py:364 - Script started.
+2025-06-06 18:28:15 - INFO - test_and_cut_video.py:365 - Arguments: Namespace(input_source='/Users/zg/.mounty/160-8T/未命名文件夹', transnet_script='/Users/zg/PycharmProjects/TransNetV2/inference/transnetv2.py', model_dir='/Users/zg/PycharmProjects/TransNetV2/inference/transnetv2-weights', output_dir='./out', log_file='my_processing_log.txt')
+2025-06-06 18:28:15 - INFO - test_and_cut_video.py:39 - Searching for video files in: /Users/zg/.mounty/160-8T/未命名文件夹
+2025-06-06 18:28:15 - INFO - test_and_cut_video.py:44 - Found 1 video file(s).
+2025-06-06 18:28:15 - INFO - test_and_cut_video.py:393 - Created base output directory: ./out
+2025-06-06 18:28:15 - INFO - test_and_cut_video.py:395 - Processing 1 video(s)...
+2025-06-06 18:28:15 - INFO - test_and_cut_video.py:286 - --- Starting processing for video: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 ---
+2025-06-06 18:28:15 - INFO - test_and_cut_video.py:292 - Created processing/output directory for this video: ./out/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph
+2025-06-06 18:28:15 - INFO - test_and_cut_video.py:298 - Total frames in 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4: 4513
+2025-06-06 18:28:15 - INFO - test_and_cut_video.py:53 - Running TransNetV2 inference on: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4
+2025-06-06 18:28:20 - INFO - test_and_cut_video.py:72 - TransNetV2 inference successful for 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 (exit code 0).
+2025-06-06 18:28:20 - ERROR - test_and_cut_video.py:124 - Scenes file not found in working directory (./out/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.scenes.txt) nor in original video directory (/Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.scenes.txt).
+2025-06-06 18:28:20 - ERROR - test_and_cut_video.py:303 - Failed to get scenes file for /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4. Skipping this video.
+2025-06-06 18:28:20 - INFO - test_and_cut_video.py:402 - All processing complete.
+2025-06-06 18:29:16 - INFO - test_and_cut_video.py:397 - Script started.
+2025-06-06 18:29:16 - INFO - test_and_cut_video.py:398 - Arguments: Namespace(input_source='/Users/zg/.mounty/160-8T/未命名文件夹', transnet_script='/Users/zg/PycharmProjects/TransNetV2/inference/transnetv2.py', model_dir='/Users/zg/PycharmProjects/TransNetV2/inference/transnetv2-weights', output_dir='./out', log_file='my_processing_log.txt')
+2025-06-06 18:29:16 - INFO - test_and_cut_video.py:39 - Searching for video files in: /Users/zg/.mounty/160-8T/未命名文件夹
+2025-06-06 18:29:16 - INFO - test_and_cut_video.py:44 - Found 1 video file(s).
+2025-06-06 18:29:16 - INFO - test_and_cut_video.py:428 - Processing 1 video(s)...
+2025-06-06 18:29:16 - INFO - test_and_cut_video.py:319 - --- Starting processing for video: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 ---
+2025-06-06 18:29:16 - INFO - test_and_cut_video.py:331 - Total frames in 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4: 4513
+2025-06-06 18:29:16 - INFO - test_and_cut_video.py:53 - Running TransNetV2 inference on: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4
+2025-06-06 18:29:20 - INFO - test_and_cut_video.py:88 - TransNetV2 inference successful for 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 (exit code 0).
+2025-06-06 18:29:20 - WARNING - test_and_cut_video.py:92 - TransNetV2 STDERR for 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 (though exit code was 0):
+[TransNetV2] /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4.predictions.txt or /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4.scenes.txt already exists. Skipping video /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4.
+2025-06-06 18:29:20 - ERROR - test_and_cut_video.py:157 - Scenes file not found in working directory (./out/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.scenes.txt) nor in original video directory (/Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.scenes.txt).
+2025-06-06 18:29:20 - ERROR - test_and_cut_video.py:336 - Failed to get scenes file for /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4. Skipping this video.
+2025-06-06 18:29:20 - INFO - test_and_cut_video.py:435 - All processing complete.
+2025-06-06 18:31:44 - INFO - test_and_cut_video.py:397 - Script started.
+2025-06-06 18:31:44 - INFO - test_and_cut_video.py:398 - Arguments: Namespace(input_source='/Users/zg/.mounty/160-8T/未命名文件夹', transnet_script='/Users/zg/PycharmProjects/TransNetV2/inference/transnetv2.py', model_dir='/Users/zg/PycharmProjects/TransNetV2/inference/transnetv2-weights', output_dir='./out', log_file='my_processing_log.txt')
+2025-06-06 18:31:44 - INFO - test_and_cut_video.py:39 - Searching for video files in: /Users/zg/.mounty/160-8T/未命名文件夹
+2025-06-06 18:31:44 - INFO - test_and_cut_video.py:44 - Found 1 video file(s).
+2025-06-06 18:31:44 - INFO - test_and_cut_video.py:428 - Processing 1 video(s)...
+2025-06-06 18:31:44 - INFO - test_and_cut_video.py:319 - --- Starting processing for video: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 ---
+2025-06-06 18:31:44 - INFO - test_and_cut_video.py:331 - Total frames in 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4: 4513
+2025-06-06 18:31:44 - INFO - test_and_cut_video.py:53 - Running TransNetV2 inference on: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4
+2025-06-06 18:32:13 - INFO - test_and_cut_video.py:88 - TransNetV2 inference successful for 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 (exit code 0).
+2025-06-06 18:32:13 - INFO - test_and_cut_video.py:90 - TransNetV2 STDOUT for 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4:
+[TransNetV2] Extracting frames from /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4
+[TransNetV2] Processing video frames 50/4513[TransNetV2] Processing video frames 100/4513[TransNetV2] Processing video frames 150/4513[TransNetV2] Processing video frames 200/4513[TransNetV2] Processing video frames 250/4513[TransNetV2] Processing video frames 300/4513[TransNetV2] Processing video frames 350/4513[TransNetV2] Processing video frames 400/4513[TransNetV2] Processing video frames 450/4513[TransNetV2] Processing video frames 500/4513[TransNetV2] Processing video frames 550/4513[TransNetV2] Processing video frames 600/4513[TransNetV2] Processing video frames 650/4513[TransNetV2] Processing video frames 700/4513[TransNetV2] Processing video frames 750/4513[TransNetV2] Processing video frames 800/4513[TransNetV2] Processing video frames 850/4513[TransNetV2] Processing video frames 900/4513[TransNetV2] Processing video frames 950/4513[TransNetV2] Processing video frames 1000/4513[TransNetV2] Processing video frames 1050/4513[TransNetV2] Processing video frames 1100/4513[TransNetV2] Processing video frames 1150/4513[TransNetV2] Processing video frames 1200/4513[TransNetV2] Processing video frames 1250/4513[TransNetV2] Processing video frames 1300/4513[TransNetV2] Processing video frames 1350/4513[TransNetV2] Processing video frames 1400/4513[TransNetV2] Processing video frames 1450/4513[TransNetV2] Processing video frames 1500/4513[TransNetV2] Processing video frames 1550/4513[TransNetV2] Processing video frames 1600/4513[TransNetV2] Processing video frames 1650/4513[TransNetV2] Processing video frames 1700/4513[TransNetV2] Processing video frames 1750/4513[TransNetV2] Processing video frames 1800/4513[TransNetV2] Processing video frames 1850/4513[TransNetV2] Processing video frames 1900/4513[TransNetV2] Processing video frames 1950/4513[TransNetV2] Processing video frames 2000/4513[TransNetV2] Processing video frames 2050/4513[TransNetV2] Processing video frames 2100/4513[TransNetV2] Processing video frames 2150/4513[TransNetV2] Processing video frames 2200/4513[TransNetV2] Processing video frames 2250/4513[TransNetV2] Processing video frames 2300/4513[TransNetV2] Processing video frames 2350/4513[TransNetV2] Processing video frames 2400/4513[TransNetV2] Processing video frames 2450/4513[TransNetV2] Processing video frames 2500/4513[TransNetV2] Processing video frames 2550/4513[TransNetV2] Processing video frames 2600/4513[TransNetV2] Processing video frames 2650/4513[TransNetV2] Processing video frames 2700/4513[TransNetV2] Processing video frames 2750/4513[TransNetV2] Processing video frames 2800/4513[TransNetV2] Processing video frames 2850/4513[TransNetV2] Processing video frames 2900/4513[TransNetV2] Processing video frames 2950/4513[TransNetV2] Processing video frames 3000/4513[TransNetV2] Processing video frames 3050/4513[TransNetV2] Processing video frames 3100/4513[TransNetV2] Processing video frames 3150/4513[TransNetV2] Processing video frames 3200/4513[TransNetV2] Processing video frames 3250/4513[TransNetV2] Processing video frames 3300/4513[TransNetV2] Processing video frames 3350/4513[TransNetV2] Processing video frames 3400/4513[TransNetV2] Processing video frames 3450/4513[TransNetV2] Processing video frames 3500/4513[TransNetV2] Processing video frames 3550/4513[TransNetV2] Processing video frames 3600/4513[TransNetV2] Processing video frames 3650/4513[TransNetV2] Processing video frames 3700/4513[TransNetV2] Processing video frames 3750/4513[TransNetV2] Processing video frames 3800/4513[TransNetV2] Processing video frames 3850/4513[TransNetV2] Processing video frames 3900/4513[TransNetV2] Processing video frames 3950/4513[TransNetV2] Processing video frames 4000/4513[TransNetV2] Processing video frames 4050/4513[TransNetV2] Processing video frames 4100/4513[TransNetV2] Processing video frames 4150/4513[TransNetV2] Processing video frames 4200/4513[TransNetV2] Processing video frames 4250/4513[TransNetV2] Processing video frames 4300/4513[TransNetV2] Processing video frames 4350/4513[TransNetV2] Processing video frames 4400/4513[TransNetV2] Processing video frames 4450/4513[TransNetV2] Processing video frames 4500/4513[TransNetV2] Processing video frames 4513/4513
+2025-06-06 18:32:13 - ERROR - test_and_cut_video.py:157 - Scenes file not found in working directory (./out/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.scenes.txt) nor in original video directory (/Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.scenes.txt).
+2025-06-06 18:32:13 - ERROR - test_and_cut_video.py:336 - Failed to get scenes file for /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4. Skipping this video.
+2025-06-06 18:32:13 - INFO - test_and_cut_video.py:435 - All processing complete.
+2025-06-06 18:36:37 - INFO - test_and_cut_video.py:386 - Script started.
+2025-06-06 18:36:37 - INFO - test_and_cut_video.py:387 - Arguments: Namespace(input_source='/Users/zg/.mounty/160-8T/未命名文件夹', transnet_script='/Users/zg/PycharmProjects/TransNetV2/inference/transnetv2.py', model_dir='/Users/zg/PycharmProjects/TransNetV2/inference/transnetv2-weights', output_dir='./out', log_file='my_processing_log.txt')
+2025-06-06 18:36:37 - INFO - test_and_cut_video.py:38 - Searching for video files in: /Users/zg/.mounty/160-8T/未命名文件夹
+2025-06-06 18:36:37 - INFO - test_and_cut_video.py:43 - Found 2 video file(s).
+2025-06-06 18:36:37 - INFO - test_and_cut_video.py:417 - Processing 2 video(s)...
+2025-06-06 18:36:37 - INFO - test_and_cut_video.py:307 - --- Starting processing for video: /Users/zg/.mounty/160-8T/未命名文件夹/._大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 ---
+2025-06-06 18:36:37 - INFO - test_and_cut_video.py:313 - Created processing/output directory for this video: ./out/._大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph
+2025-06-06 18:36:37 - ERROR - test_and_cut_video.py:167 - Could not open video: /Users/zg/.mounty/160-8T/未命名文件夹/._大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4
+2025-06-06 18:36:37 - ERROR - test_and_cut_video.py:317 - Cannot process video /Users/zg/.mounty/160-8T/未命名文件夹/._大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 as it has no frames or could not be read.
+2025-06-06 18:36:37 - INFO - test_and_cut_video.py:307 - --- Starting processing for video: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 ---
+2025-06-06 18:36:37 - INFO - test_and_cut_video.py:319 - Total frames in 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4: 4513
+2025-06-06 18:36:37 - INFO - test_and_cut_video.py:52 - Running TransNetV2 inference on: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4
+2025-06-06 18:36:42 - INFO - test_and_cut_video.py:96 - TransNetV2 inference successful for 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 (exit code 0).
+2025-06-06 18:36:42 - WARNING - test_and_cut_video.py:100 - TransNetV2 STDERR for 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 (though exit code was 0):
+[TransNetV2] /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4.predictions.txt or /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4.scenes.txt already exists. Skipping video /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4.
+2025-06-06 18:36:42 - ERROR - test_and_cut_video.py:156 - Scenes file not found in working directory (./out/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.scenes.txt) nor in original video directory (/Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.scenes.txt).
+2025-06-06 18:36:42 - ERROR - test_and_cut_video.py:324 - Failed to get scenes file for /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4. Skipping this video.
+2025-06-06 18:36:42 - INFO - test_and_cut_video.py:424 - All processing complete.
+2025-06-06 18:37:06 - INFO - test_and_cut_video.py:386 - Script started.
+2025-06-06 18:37:06 - INFO - test_and_cut_video.py:387 - Arguments: Namespace(input_source='/Users/zg/.mounty/160-8T/未命名文件夹', transnet_script='/Users/zg/PycharmProjects/TransNetV2/inference/transnetv2.py', model_dir='/Users/zg/PycharmProjects/TransNetV2/inference/transnetv2-weights', output_dir='./out', log_file='my_processing_log.txt')
+2025-06-06 18:37:06 - INFO - test_and_cut_video.py:38 - Searching for video files in: /Users/zg/.mounty/160-8T/未命名文件夹
+2025-06-06 18:37:06 - INFO - test_and_cut_video.py:43 - Found 2 video file(s).
+2025-06-06 18:37:06 - INFO - test_and_cut_video.py:417 - Processing 2 video(s)...
+2025-06-06 18:37:06 - INFO - test_and_cut_video.py:307 - --- Starting processing for video: /Users/zg/.mounty/160-8T/未命名文件夹/._大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 ---
+2025-06-06 18:37:06 - ERROR - test_and_cut_video.py:167 - Could not open video: /Users/zg/.mounty/160-8T/未命名文件夹/._大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4
+2025-06-06 18:37:06 - ERROR - test_and_cut_video.py:317 - Cannot process video /Users/zg/.mounty/160-8T/未命名文件夹/._大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 as it has no frames or could not be read.
+2025-06-06 18:37:06 - INFO - test_and_cut_video.py:307 - --- Starting processing for video: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 ---
+2025-06-06 18:37:06 - INFO - test_and_cut_video.py:319 - Total frames in 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4: 4513
+2025-06-06 18:37:06 - INFO - test_and_cut_video.py:52 - Running TransNetV2 inference on: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4
+2025-06-06 18:37:36 - INFO - test_and_cut_video.py:96 - TransNetV2 inference successful for 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 (exit code 0).
+2025-06-06 18:37:36 - INFO - test_and_cut_video.py:98 - TransNetV2 STDOUT for 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4:
+[TransNetV2] Extracting frames from /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4
+[TransNetV2] Processing video frames 50/4513[TransNetV2] Processing video frames 100/4513[TransNetV2] Processing video frames 150/4513[TransNetV2] Processing video frames 200/4513[TransNetV2] Processing video frames 250/4513[TransNetV2] Processing video frames 300/4513[TransNetV2] Processing video frames 350/4513[TransNetV2] Processing video frames 400/4513[TransNetV2] Processing video frames 450/4513[TransNetV2] Processing video frames 500/4513[TransNetV2] Processing video frames 550/4513[TransNetV2] Processing video frames 600/4513[TransNetV2] Processing video frames 650/4513[TransNetV2] Processing video frames 700/4513[TransNetV2] Processing video frames 750/4513[TransNetV2] Processing video frames 800/4513[TransNetV2] Processing video frames 850/4513[TransNetV2] Processing video frames 900/4513[TransNetV2] Processing video frames 950/4513[TransNetV2] Processing video frames 1000/4513[TransNetV2] Processing video frames 1050/4513[TransNetV2] Processing video frames 1100/4513[TransNetV2] Processing video frames 1150/4513[TransNetV2] Processing video frames 1200/4513[TransNetV2] Processing video frames 1250/4513[TransNetV2] Processing video frames 1300/4513[TransNetV2] Processing video frames 1350/4513[TransNetV2] Processing video frames 1400/4513[TransNetV2] Processing video frames 1450/4513[TransNetV2] Processing video frames 1500/4513[TransNetV2] Processing video frames 1550/4513[TransNetV2] Processing video frames 1600/4513[TransNetV2] Processing video frames 1650/4513[TransNetV2] Processing video frames 1700/4513[TransNetV2] Processing video frames 1750/4513[TransNetV2] Processing video frames 1800/4513[TransNetV2] Processing video frames 1850/4513[TransNetV2] Processing video frames 1900/4513[TransNetV2] Processing video frames 1950/4513[TransNetV2] Processing video frames 2000/4513[TransNetV2] Processing video frames 2050/4513[TransNetV2] Processing video frames 2100/4513[TransNetV2] Processing video frames 2150/4513[TransNetV2] Processing video frames 2200/4513[TransNetV2] Processing video frames 2250/4513[TransNetV2] Processing video frames 2300/4513[TransNetV2] Processing video frames 2350/4513[TransNetV2] Processing video frames 2400/4513[TransNetV2] Processing video frames 2450/4513[TransNetV2] Processing video frames 2500/4513[TransNetV2] Processing video frames 2550/4513[TransNetV2] Processing video frames 2600/4513[TransNetV2] Processing video frames 2650/4513[TransNetV2] Processing video frames 2700/4513[TransNetV2] Processing video frames 2750/4513[TransNetV2] Processing video frames 2800/4513[TransNetV2] Processing video frames 2850/4513[TransNetV2] Processing video frames 2900/4513[TransNetV2] Processing video frames 2950/4513[TransNetV2] Processing video frames 3000/4513[TransNetV2] Processing video frames 3050/4513[TransNetV2] Processing video frames 3100/4513[TransNetV2] Processing video frames 3150/4513[TransNetV2] Processing video frames 3200/4513[TransNetV2] Processing video frames 3250/4513[TransNetV2] Processing video frames 3300/4513[TransNetV2] Processing video frames 3350/4513[TransNetV2] Processing video frames 3400/4513[TransNetV2] Processing video frames 3450/4513[TransNetV2] Processing video frames 3500/4513[TransNetV2] Processing video frames 3550/4513[TransNetV2] Processing video frames 3600/4513[TransNetV2] Processing video frames 3650/4513[TransNetV2] Processing video frames 3700/4513[TransNetV2] Processing video frames 3750/4513[TransNetV2] Processing video frames 3800/4513[TransNetV2] Processing video frames 3850/4513[TransNetV2] Processing video frames 3900/4513[TransNetV2] Processing video frames 3950/4513[TransNetV2] Processing video frames 4000/4513[TransNetV2] Processing video frames 4050/4513[TransNetV2] Processing video frames 4100/4513[TransNetV2] Processing video frames 4150/4513[TransNetV2] Processing video frames 4200/4513[TransNetV2] Processing video frames 4250/4513[TransNetV2] Processing video frames 4300/4513[TransNetV2] Processing video frames 4350/4513[TransNetV2] Processing video frames 4400/4513[TransNetV2] Processing video frames 4450/4513[TransNetV2] Processing video frames 4500/4513[TransNetV2] Processing video frames 4513/4513
+2025-06-06 18:37:36 - ERROR - test_and_cut_video.py:156 - Scenes file not found in working directory (./out/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.scenes.txt) nor in original video directory (/Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.scenes.txt).
+2025-06-06 18:37:36 - ERROR - test_and_cut_video.py:324 - Failed to get scenes file for /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4. Skipping this video.
+2025-06-06 18:37:36 - INFO - test_and_cut_video.py:424 - All processing complete.
+2025-06-06 18:41:44 - INFO - test_and_cut_video.py:386 - Script started.
+2025-06-06 18:41:44 - INFO - test_and_cut_video.py:387 - Arguments: Namespace(input_source='/Users/zg/.mounty/160-8T/未命名文件夹', transnet_script='/Users/zg/PycharmProjects/TransNetV2/inference/transnetv3.py', model_dir='/Users/zg/PycharmProjects/TransNetV2/inference/transnetv2-weights', output_dir='./out', log_file='my_processing_log.txt')
+2025-06-06 18:41:44 - INFO - test_and_cut_video.py:38 - Searching for video files in: /Users/zg/.mounty/160-8T/未命名文件夹
+2025-06-06 18:41:44 - INFO - test_and_cut_video.py:43 - Found 2 video file(s).
+2025-06-06 18:41:44 - INFO - test_and_cut_video.py:417 - Processing 2 video(s)...
+2025-06-06 18:41:44 - INFO - test_and_cut_video.py:307 - --- Starting processing for video: /Users/zg/.mounty/160-8T/未命名文件夹/._大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 ---
+2025-06-06 18:41:45 - ERROR - test_and_cut_video.py:167 - Could not open video: /Users/zg/.mounty/160-8T/未命名文件夹/._大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4
+2025-06-06 18:41:45 - ERROR - test_and_cut_video.py:317 - Cannot process video /Users/zg/.mounty/160-8T/未命名文件夹/._大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 as it has no frames or could not be read.
+2025-06-06 18:41:45 - INFO - test_and_cut_video.py:307 - --- Starting processing for video: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 ---
+2025-06-06 18:41:45 - INFO - test_and_cut_video.py:319 - Total frames in 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4: 4513
+2025-06-06 18:41:45 - INFO - test_and_cut_video.py:52 - Running TransNetV2 inference on: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4
+2025-06-06 18:41:49 - INFO - test_and_cut_video.py:96 - TransNetV2 inference successful for 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 (exit code 0).
+2025-06-06 18:41:49 - WARNING - test_and_cut_video.py:100 - TransNetV2 STDERR for 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 (though exit code was 0):
+[TransNetV2 INFO] Processing file: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4
+[TransNetV2] /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4.predictions.txt or /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4.scenes.txt already exists. Skipping video /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4.
+[TransNetV2 INFO] Finished processing all files.
+2025-06-06 18:41:49 - ERROR - test_and_cut_video.py:156 - Scenes file not found in working directory (./out/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.scenes.txt) nor in original video directory (/Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.scenes.txt).
+2025-06-06 18:41:49 - ERROR - test_and_cut_video.py:324 - Failed to get scenes file for /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4. Skipping this video.
+2025-06-06 18:41:49 - INFO - test_and_cut_video.py:424 - All processing complete.
+2025-06-06 18:42:01 - INFO - test_and_cut_video.py:386 - Script started.
+2025-06-06 18:42:01 - INFO - test_and_cut_video.py:387 - Arguments: Namespace(input_source='/Users/zg/.mounty/160-8T/未命名文件夹', transnet_script='/Users/zg/PycharmProjects/TransNetV2/inference/transnetv3.py', model_dir='/Users/zg/PycharmProjects/TransNetV2/inference/transnetv2-weights', output_dir='./out', log_file='my_processing_log.txt')
+2025-06-06 18:42:01 - INFO - test_and_cut_video.py:38 - Searching for video files in: /Users/zg/.mounty/160-8T/未命名文件夹
+2025-06-06 18:42:01 - INFO - test_and_cut_video.py:43 - Found 2 video file(s).
+2025-06-06 18:42:01 - INFO - test_and_cut_video.py:417 - Processing 2 video(s)...
+2025-06-06 18:42:01 - INFO - test_and_cut_video.py:307 - --- Starting processing for video: /Users/zg/.mounty/160-8T/未命名文件夹/._大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 ---
+2025-06-06 18:42:01 - ERROR - test_and_cut_video.py:167 - Could not open video: /Users/zg/.mounty/160-8T/未命名文件夹/._大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4
+2025-06-06 18:42:01 - ERROR - test_and_cut_video.py:317 - Cannot process video /Users/zg/.mounty/160-8T/未命名文件夹/._大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 as it has no frames or could not be read.
+2025-06-06 18:42:01 - INFO - test_and_cut_video.py:307 - --- Starting processing for video: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 ---
+2025-06-06 18:42:01 - INFO - test_and_cut_video.py:319 - Total frames in 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4: 4513
+2025-06-06 18:42:01 - INFO - test_and_cut_video.py:52 - Running TransNetV2 inference on: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4
+2025-06-06 18:42:34 - INFO - test_and_cut_video.py:96 - TransNetV2 inference successful for 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 (exit code 0).
+2025-06-06 18:42:34 - INFO - test_and_cut_video.py:98 - TransNetV2 STDOUT for 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4:
+[TransNetV2] Extracting frames from /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4
+[TransNetV2] Processing video frames 50/4513[TransNetV2] Processing video frames 100/4513[TransNetV2] Processing video frames 150/4513[TransNetV2] Processing video frames 200/4513[TransNetV2] Processing video frames 250/4513[TransNetV2] Processing video frames 300/4513[TransNetV2] Processing video frames 350/4513[TransNetV2] Processing video frames 400/4513[TransNetV2] Processing video frames 450/4513[TransNetV2] Processing video frames 500/4513[TransNetV2] Processing video frames 550/4513[TransNetV2] Processing video frames 600/4513[TransNetV2] Processing video frames 650/4513[TransNetV2] Processing video frames 700/4513[TransNetV2] Processing video frames 750/4513[TransNetV2] Processing video frames 800/4513[TransNetV2] Processing video frames 850/4513[TransNetV2] Processing video frames 900/4513[TransNetV2] Processing video frames 950/4513[TransNetV2] Processing video frames 1000/4513[TransNetV2] Processing video frames 1050/4513[TransNetV2] Processing video frames 1100/4513[TransNetV2] Processing video frames 1150/4513[TransNetV2] Processing video frames 1200/4513[TransNetV2] Processing video frames 1250/4513[TransNetV2] Processing video frames 1300/4513[TransNetV2] Processing video frames 1350/4513[TransNetV2] Processing video frames 1400/4513[TransNetV2] Processing video frames 1450/4513[TransNetV2] Processing video frames 1500/4513[TransNetV2] Processing video frames 1550/4513[TransNetV2] Processing video frames 1600/4513[TransNetV2] Processing video frames 1650/4513[TransNetV2] Processing video frames 1700/4513[TransNetV2] Processing video frames 1750/4513[TransNetV2] Processing video frames 1800/4513[TransNetV2] Processing video frames 1850/4513[TransNetV2] Processing video frames 1900/4513[TransNetV2] Processing video frames 1950/4513[TransNetV2] Processing video frames 2000/4513[TransNetV2] Processing video frames 2050/4513[TransNetV2] Processing video frames 2100/4513[TransNetV2] Processing video frames 2150/4513[TransNetV2] Processing video frames 2200/4513[TransNetV2] Processing video frames 2250/4513[TransNetV2] Processing video frames 2300/4513[TransNetV2] Processing video frames 2350/4513[TransNetV2] Processing video frames 2400/4513[TransNetV2] Processing video frames 2450/4513[TransNetV2] Processing video frames 2500/4513[TransNetV2] Processing video frames 2550/4513[TransNetV2] Processing video frames 2600/4513[TransNetV2] Processing video frames 2650/4513[TransNetV2] Processing video frames 2700/4513[TransNetV2] Processing video frames 2750/4513[TransNetV2] Processing video frames 2800/4513[TransNetV2] Processing video frames 2850/4513[TransNetV2] Processing video frames 2900/4513[TransNetV2] Processing video frames 2950/4513[TransNetV2] Processing video frames 3000/4513[TransNetV2] Processing video frames 3050/4513[TransNetV2] Processing video frames 3100/4513[TransNetV2] Processing video frames 3150/4513[TransNetV2] Processing video frames 3200/4513[TransNetV2] Processing video frames 3250/4513[TransNetV2] Processing video frames 3300/4513[TransNetV2] Processing video frames 3350/4513[TransNetV2] Processing video frames 3400/4513[TransNetV2] Processing video frames 3450/4513[TransNetV2] Processing video frames 3500/4513[TransNetV2] Processing video frames 3550/4513[TransNetV2] Processing video frames 3600/4513[TransNetV2] Processing video frames 3650/4513[TransNetV2] Processing video frames 3700/4513[TransNetV2] Processing video frames 3750/4513[TransNetV2] Processing video frames 3800/4513[TransNetV2] Processing video frames 3850/4513[TransNetV2] Processing video frames 3900/4513[TransNetV2] Processing video frames 3950/4513[TransNetV2] Processing video frames 4000/4513[TransNetV2] Processing video frames 4050/4513[TransNetV2] Processing video frames 4100/4513[TransNetV2] Processing video frames 4150/4513[TransNetV2] Processing video frames 4200/4513[TransNetV2] Processing video frames 4250/4513[TransNetV2] Processing video frames 4300/4513[TransNetV2] Processing video frames 4350/4513[TransNetV2] Processing video frames 4400/4513[TransNetV2] Processing video frames 4450/4513[TransNetV2] Processing video frames 4500/4513[TransNetV2] Processing video frames 4513/4513
+2025-06-06 18:42:34 - WARNING - test_and_cut_video.py:100 - TransNetV2 STDERR for 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 (though exit code was 0):
+[TransNetV2 INFO] Processing file: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4
+[TransNetV2 WARNING] ffmpeg stderr for 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 (exit code 0):
+ffmpeg version 7.1.1 Copyright (c) 2000-2025 the FFmpeg developers
+  built with Apple clang version 16.0.0 (clang-1600.0.26.6)
+  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/7.1.1_2 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags='-Wl,-ld_classic' --enable-ffplay --enable-gnutls --enable-gpl --enable-libaom --enable-libaribb24 --enable-libbluray --enable-libdav1d --enable-libharfbuzz --enable-libjxl --enable-libmp3lame --enable-libopus --enable-librav1e --enable-librist --enable-librubberband --enable-libsnappy --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libtesseract --enable-libtheora --enable-libvidstab --enable-libvmaf --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libxvid --enable-lzma --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-libspeex --enable-libsoxr --enable-libzmq --enable-libzimg --disable-libjack --disable-indev=jack --enable-videotoolbox --enable-audiotoolbox --enable-neon
+  libavutil      59. 39.100 / 59. 39.100
+  libavcodec     61. 19.101 / 61. 19.101
+  libavformat    61.  7.100 / 61.  7.100
+  libavdevice    61.  3.100 / 61.  3.100
+  libavfilter    10.  4.100 / 10.  4.100
+  libswscale      8.  3.100 /  8.  3.100
+  libswresample   5.  3.100 /  5.  3.100
+  libpostproc    58.  3.100 / 58.  3.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+    description     : Packed by Bilibili XCoder v2.0.2
+  Duration: 00:02:30.95, start: 0.000000, bitrate: 1299 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 1164 kb/s, 30 fps, 30 tbr, 16k tbn (default)
+      Metadata:
+        handler_name    : Bento4 Video Handler
+        vendor_id       : [0][0][0][0]
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, stereo, fltp, 129 kb/s (default)
+      Metadata:
+        handler_name    : Bento4 Sound Handler
+        vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> rawvideo (native))
+Press [q] to stop, [?] for help
+Output #0, rawvideo, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    description     : Packed by Bilibili XCoder v2.0.2
+    encoder         : Lavf61.7.100
+  Stream #0:0(und): Video: rawvideo (RGB[24] / 0x18424752), rgb24(pc, gbr/bt709/bt709, progressive), 48x27 [SAR 1:1 DAR 16:9], q=2-31, 933 kb/s, 30 fps, 30 tbn (default)
+      Metadata:
+        handler_name    : Bento4 Video Handler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.19.101 rawvideo
+frame=  749 fps=0.0 q=-0.0 size=    2840KiB time=00:00:24.96 bitrate= 931.9kbits/s speed=49.4x    frame= 1623 fps=1612 q=-0.0 size=    6159KiB time=00:00:54.10 bitrate= 932.5kbits/s speed=53.7x    frame= 2423 fps=1606 q=-0.0 size=    9196KiB time=00:01:20.76 bitrate= 932.7kbits/s speed=53.5x    frame= 3345 fps=1664 q=-0.0 size=   12697KiB time=00:01:51.50 bitrate= 932.8kbits/s speed=55.5x    frame= 4261 fps=1694 q=-0.0 size=   16175KiB time=00:02:22.03 bitrate= 932.9kbits/s speed=56.5x    [out#0/rawvideo @ 0x600002370000] video:17135KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000000%
+frame= 4513 fps=1715 q=-0.0 Lsize=   17135KiB time=00:02:30.43 bitrate= 933.1kbits/s speed=57.2x
+[TransNetV2 DEBUG] Returned from predict_video for 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4.
+[TransNetV2 DEBUG]   video_frames shape: (4513, 27, 48, 3)
+[TransNetV2 DEBUG]   single_frame_predictions shape: (4513,)
+[TransNetV2 DEBUG]   all_frame_predictions shape: (4513,)
+[TransNetV2 DEBUG] Attempted to save predictions to /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4.predictions.txt
+[TransNetV2 DEBUG] File /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4.predictions.txt successfully created.
+[TransNetV2 DEBUG] Scenes array for 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 (shape: (1, 2)):
+[[   0 4512]]
+[TransNetV2 DEBUG] Attempted to save scenes to /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4.scenes.txt
+[TransNetV2 DEBUG] File /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4.scenes.txt successfully created.
+[TransNetV2 INFO] Finished processing all files.
+2025-06-06 18:42:34 - ERROR - test_and_cut_video.py:156 - Scenes file not found in working directory (./out/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.scenes.txt) nor in original video directory (/Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.scenes.txt).
+2025-06-06 18:42:34 - ERROR - test_and_cut_video.py:324 - Failed to get scenes file for /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4. Skipping this video.
+2025-06-06 18:42:34 - INFO - test_and_cut_video.py:424 - All processing complete.
+2025-06-06 18:46:33 - INFO - test_and_cut_video.py:387 - Script started.
+2025-06-06 18:46:33 - INFO - test_and_cut_video.py:388 - Arguments: Namespace(input_source='/Users/zg/.mounty/160-8T/未命名文件夹', transnet_script='/Users/zg/PycharmProjects/TransNetV2/inference/transnetv3.py', model_dir='/Users/zg/PycharmProjects/TransNetV2/inference/transnetv2-weights', output_dir='./out', log_file='my_processing_log.txt')
+2025-06-06 18:46:33 - INFO - test_and_cut_video.py:38 - Searching for video files in: /Users/zg/.mounty/160-8T/未命名文件夹
+2025-06-06 18:46:33 - INFO - test_and_cut_video.py:43 - Found 2 video file(s).
+2025-06-06 18:46:33 - INFO - test_and_cut_video.py:418 - Processing 2 video(s)...
+2025-06-06 18:46:33 - INFO - test_and_cut_video.py:308 - --- Starting processing for video: /Users/zg/.mounty/160-8T/未命名文件夹/._大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 ---
+2025-06-06 18:46:34 - ERROR - test_and_cut_video.py:168 - Could not open video: /Users/zg/.mounty/160-8T/未命名文件夹/._大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4
+2025-06-06 18:46:34 - ERROR - test_and_cut_video.py:318 - Cannot process video /Users/zg/.mounty/160-8T/未命名文件夹/._大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 as it has no frames or could not be read.
+2025-06-06 18:46:34 - INFO - test_and_cut_video.py:308 - --- Starting processing for video: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 ---
+2025-06-06 18:46:34 - INFO - test_and_cut_video.py:320 - Total frames in 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4: 4513
+2025-06-06 18:46:34 - INFO - test_and_cut_video.py:55 - Running TransNetV2 inference on: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4
+2025-06-06 18:47:05 - INFO - test_and_cut_video.py:95 - TransNetV2 inference successful for 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 (exit code 0).
+2025-06-06 18:47:05 - INFO - test_and_cut_video.py:97 - TransNetV2 STDOUT for 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4:
+[TransNetV2] Extracting frames from /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4
+[TransNetV2] Processing video frames 50/4513[TransNetV2] Processing video frames 100/4513[TransNetV2] Processing video frames 150/4513[TransNetV2] Processing video frames 200/4513[TransNetV2] Processing video frames 250/4513[TransNetV2] Processing video frames 300/4513[TransNetV2] Processing video frames 350/4513[TransNetV2] Processing video frames 400/4513[TransNetV2] Processing video frames 450/4513[TransNetV2] Processing video frames 500/4513[TransNetV2] Processing video frames 550/4513[TransNetV2] Processing video frames 600/4513[TransNetV2] Processing video frames 650/4513[TransNetV2] Processing video frames 700/4513[TransNetV2] Processing video frames 750/4513[TransNetV2] Processing video frames 800/4513[TransNetV2] Processing video frames 850/4513[TransNetV2] Processing video frames 900/4513[TransNetV2] Processing video frames 950/4513[TransNetV2] Processing video frames 1000/4513[TransNetV2] Processing video frames 1050/4513[TransNetV2] Processing video frames 1100/4513[TransNetV2] Processing video frames 1150/4513[TransNetV2] Processing video frames 1200/4513[TransNetV2] Processing video frames 1250/4513[TransNetV2] Processing video frames 1300/4513[TransNetV2] Processing video frames 1350/4513[TransNetV2] Processing video frames 1400/4513[TransNetV2] Processing video frames 1450/4513[TransNetV2] Processing video frames 1500/4513[TransNetV2] Processing video frames 1550/4513[TransNetV2] Processing video frames 1600/4513[TransNetV2] Processing video frames 1650/4513[TransNetV2] Processing video frames 1700/4513[TransNetV2] Processing video frames 1750/4513[TransNetV2] Processing video frames 1800/4513[TransNetV2] Processing video frames 1850/4513[TransNetV2] Processing video frames 1900/4513[TransNetV2] Processing video frames 1950/4513[TransNetV2] Processing video frames 2000/4513[TransNetV2] Processing video frames 2050/4513[TransNetV2] Processing video frames 2100/4513[TransNetV2] Processing video frames 2150/4513[TransNetV2] Processing video frames 2200/4513[TransNetV2] Processing video frames 2250/4513[TransNetV2] Processing video frames 2300/4513[TransNetV2] Processing video frames 2350/4513[TransNetV2] Processing video frames 2400/4513[TransNetV2] Processing video frames 2450/4513[TransNetV2] Processing video frames 2500/4513[TransNetV2] Processing video frames 2550/4513[TransNetV2] Processing video frames 2600/4513[TransNetV2] Processing video frames 2650/4513[TransNetV2] Processing video frames 2700/4513[TransNetV2] Processing video frames 2750/4513[TransNetV2] Processing video frames 2800/4513[TransNetV2] Processing video frames 2850/4513[TransNetV2] Processing video frames 2900/4513[TransNetV2] Processing video frames 2950/4513[TransNetV2] Processing video frames 3000/4513[TransNetV2] Processing video frames 3050/4513[TransNetV2] Processing video frames 3100/4513[TransNetV2] Processing video frames 3150/4513[TransNetV2] Processing video frames 3200/4513[TransNetV2] Processing video frames 3250/4513[TransNetV2] Processing video frames 3300/4513[TransNetV2] Processing video frames 3350/4513[TransNetV2] Processing video frames 3400/4513[TransNetV2] Processing video frames 3450/4513[TransNetV2] Processing video frames 3500/4513[TransNetV2] Processing video frames 3550/4513[TransNetV2] Processing video frames 3600/4513[TransNetV2] Processing video frames 3650/4513[TransNetV2] Processing video frames 3700/4513[TransNetV2] Processing video frames 3750/4513[TransNetV2] Processing video frames 3800/4513[TransNetV2] Processing video frames 3850/4513[TransNetV2] Processing video frames 3900/4513[TransNetV2] Processing video frames 3950/4513[TransNetV2] Processing video frames 4000/4513[TransNetV2] Processing video frames 4050/4513[TransNetV2] Processing video frames 4100/4513[TransNetV2] Processing video frames 4150/4513[TransNetV2] Processing video frames 4200/4513[TransNetV2] Processing video frames 4250/4513[TransNetV2] Processing video frames 4300/4513[TransNetV2] Processing video frames 4350/4513[TransNetV2] Processing video frames 4400/4513[TransNetV2] Processing video frames 4450/4513[TransNetV2] Processing video frames 4500/4513[TransNetV2] Processing video frames 4513/4513
+2025-06-06 18:47:05 - WARNING - test_and_cut_video.py:99 - TransNetV2 STDERR for 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 (though exit code was 0):
+[TransNetV2 INFO] Processing file: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4
+[TransNetV2 WARNING] ffmpeg stderr for 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 (exit code 0):
+ffmpeg version 7.1.1 Copyright (c) 2000-2025 the FFmpeg developers
+  built with Apple clang version 16.0.0 (clang-1600.0.26.6)
+  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/7.1.1_2 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags='-Wl,-ld_classic' --enable-ffplay --enable-gnutls --enable-gpl --enable-libaom --enable-libaribb24 --enable-libbluray --enable-libdav1d --enable-libharfbuzz --enable-libjxl --enable-libmp3lame --enable-libopus --enable-librav1e --enable-librist --enable-librubberband --enable-libsnappy --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libtesseract --enable-libtheora --enable-libvidstab --enable-libvmaf --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libxvid --enable-lzma --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-libspeex --enable-libsoxr --enable-libzmq --enable-libzimg --disable-libjack --disable-indev=jack --enable-videotoolbox --enable-audiotoolbox --enable-neon
+  libavutil      59. 39.100 / 59. 39.100
+  libavcodec     61. 19.101 / 61. 19.101
+  libavformat    61.  7.100 / 61.  7.100
+  libavdevice    61.  3.100 / 61.  3.100
+  libavfilter    10.  4.100 / 10.  4.100
+  libswscale      8.  3.100 /  8.  3.100
+  libswresample   5.  3.100 /  5.  3.100
+  libpostproc    58.  3.100 / 58.  3.100
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.1.100
+    description     : Packed by Bilibili XCoder v2.0.2
+  Duration: 00:02:30.95, start: 0.000000, bitrate: 1299 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 1164 kb/s, 30 fps, 30 tbr, 16k tbn (default)
+      Metadata:
+        handler_name    : Bento4 Video Handler
+        vendor_id       : [0][0][0][0]
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, stereo, fltp, 129 kb/s (default)
+      Metadata:
+        handler_name    : Bento4 Sound Handler
+        vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> rawvideo (native))
+Press [q] to stop, [?] for help
+Output #0, rawvideo, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    description     : Packed by Bilibili XCoder v2.0.2
+    encoder         : Lavf61.7.100
+  Stream #0:0(und): Video: rawvideo (RGB[24] / 0x18424752), rgb24(pc, gbr/bt709/bt709, progressive), 48x27 [SAR 1:1 DAR 16:9], q=2-31, 933 kb/s, 30 fps, 30 tbn (default)
+      Metadata:
+        handler_name    : Bento4 Video Handler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.19.101 rawvideo
+frame=  798 fps=0.0 q=-0.0 size=    3026KiB time=00:00:26.63 bitrate= 930.8kbits/s speed=53.1x    frame= 1624 fps=1615 q=-0.0 size=    6162KiB time=00:00:54.13 bitrate= 932.5kbits/s speed=53.8x    frame= 2512 fps=1663 q=-0.0 size=    9534KiB time=00:01:23.73 bitrate= 932.7kbits/s speed=55.4x    frame= 3373 fps=1676 q=-0.0 size=   12803KiB time=00:01:52.43 bitrate= 932.8kbits/s speed=55.9x    frame= 4245 fps=1689 q=-0.0 size=   16114KiB time=00:02:21.50 bitrate= 932.9kbits/s speed=56.3x    [out#0/rawvideo @ 0x600000f2c480] video:17135KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000000%
+frame= 4513 fps=1701 q=-0.0 Lsize=   17135KiB time=00:02:30.43 bitrate= 933.1kbits/s speed=56.7x
+[TransNetV2 DEBUG] Returned from predict_video for 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4.
+[TransNetV2 DEBUG]   video_frames shape: (4513, 27, 48, 3)
+[TransNetV2 DEBUG]   single_frame_predictions shape: (4513,)
+[TransNetV2 DEBUG]   all_frame_predictions shape: (4513,)
+[TransNetV2 DEBUG] Attempted to save predictions to /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4.predictions.txt
+[TransNetV2 DEBUG] File /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4.predictions.txt successfully created.
+[TransNetV2 DEBUG] Scenes array for 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 (shape: (1, 2)):
+[[   0 4512]]
+[TransNetV2 DEBUG] Attempted to save scenes to /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4.scenes.txt
+[TransNetV2 DEBUG] File /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4.scenes.txt successfully created.
+[TransNetV2 INFO] Finished processing all files.
+2025-06-06 18:47:05 - INFO - test_and_cut_video.py:139 - Found scenes file in original video directory: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4.scenes.txt
+2025-06-06 18:47:05 - INFO - test_and_cut_video.py:143 - Moved scenes file to: ./out/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.scenes.txt
+2025-06-06 18:47:05 - INFO - test_and_cut_video.py:149 - Moved predictions file to: ./out/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.predictions.txt
+2025-06-06 18:47:05 - WARNING - test_and_cut_video.py:194 - Non-digit line found in scenes file './out/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.scenes.txt': '0 4512'
+2025-06-06 18:47:05 - WARNING - test_and_cut_video.py:200 - No valid transition frames found in scenes file: ./out/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.scenes.txt. Assuming single shot for video.
+2025-06-06 18:47:05 - INFO - test_and_cut_video.py:259 - Starting to cut 1 shots for video: 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph
+2025-06-06 18:47:11 - INFO - test_and_cut_video.py:292 - Successfully created 大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph_shot_001.mp4
+2025-06-06 18:47:11 - INFO - test_and_cut_video.py:339 - Removed intermediate file: ./out/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.scenes.txt
+2025-06-06 18:47:11 - INFO - test_and_cut_video.py:348 - Removed intermediate file: ./out/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.predictions.txt
+2025-06-06 18:47:11 - INFO - test_and_cut_video.py:352 - --- Finished processing for video: /Users/zg/.mounty/160-8T/未命名文件夹/大一英专生在pre时推荐星露谷物语 (1) - 小玮ShadowGraph.mp4 ---
+2025-06-06 18:47:11 - INFO - test_and_cut_video.py:425 - All processing complete.
+2025-06-06 18:48:07 - INFO - test_and_cut_video.py:387 - Script started.
+2025-06-06 18:48:07 - INFO - test_and_cut_video.py:388 - Arguments: Namespace(input_source='/Users/zg/.mounty/160-8T/人物成品5.19/', transnet_script='/Users/zg/PycharmProjects/TransNetV2/inference/transnetv3.py', model_dir='/Users/zg/PycharmProjects/TransNetV2/inference/transnetv2-weights', output_dir='./out', log_file='my_processing_log.txt')
+2025-06-06 18:48:07 - INFO - test_and_cut_video.py:38 - Searching for video files in: /Users/zg/.mounty/160-8T/人物成品5.19/
+2025-06-06 18:48:07 - INFO - test_and_cut_video.py:43 - Found 75 video file(s).
+2025-06-06 18:48:07 - INFO - test_and_cut_video.py:418 - Processing 75 video(s)...
+2025-06-06 18:48:07 - INFO - test_and_cut_video.py:308 - --- Starting processing for video: /Users/zg/.mounty/160-8T/人物成品5.19/5.19吴贤音/wxy-5.19-(1).mp4 ---
+2025-06-06 18:48:07 - INFO - test_and_cut_video.py:314 - Created processing/output directory for this video: ./out/wxy-5.19-(1)
+2025-06-06 18:48:07 - INFO - test_and_cut_video.py:320 - Total frames in wxy-5.19-(1).mp4: 40719
+2025-06-06 18:48:07 - INFO - test_and_cut_video.py:55 - Running TransNetV2 inference on: /Users/zg/.mounty/160-8T/人物成品5.19/5.19吴贤音/wxy-5.19-(1).mp4
