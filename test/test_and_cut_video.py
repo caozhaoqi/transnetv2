@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-Time:     2025/6/7 11:00  # 修改为实际时间
+Time:     2025/6/7 19:00  # 修改为实际时间
 Author:   ZhaoQi Cao(Clara)
-Version:  V 1.3 # 版本更新: 增加推理前清理旧输出文件的逻辑
+Version:  V 1.4 # 版本更新: 修正 parse_scenes_file 函数以正确解析场景文件格式
 File:     test_and_cut_video.py
 date:     2025/6/7 # 修改为实际日期
 Describe: Write during the python at Tianjin
@@ -43,9 +43,6 @@ def find_video_files(input_dir):
     logger.info(f"Found {len(video_files)} video file(s).")
     return video_files
 
-# In test_and_cut_video.py
-
-# ... (other parts of the script remain the same) ...
 
 def run_transnet_inference(video_path, transnet_script_path, model_dir, working_directory="."):
     """
@@ -53,16 +50,16 @@ def run_transnet_inference(video_path, transnet_script_path, model_dir, working_
     Returns the path to the '.scenes.txt' file located in the working_directory.
     """
     logger.info(f"Running TransNetV2 inference on: {video_path}")
-    video_filename = os.path.basename(video_path) # e.g., "myvideo.mp4"
-    base_name = os.path.splitext(video_filename)[0] # e.g., "myvideo" (for target filename in working_dir)
+    video_filename = os.path.basename(video_path)  # e.g., "myvideo.mp4"
+    base_name = os.path.splitext(video_filename)[0]  # e.g., "myvideo" (for target filename in working_dir)
     original_video_dir = os.path.dirname(video_path)
 
     # --- Pre-cleanup: 尝试删除原始视频目录中与该视频相关的旧输出文件 ---
     # This should target the names transnetv2.py actually creates
     files_to_pre_cleanup = [
-        video_path + ".scenes.txt",       # CHANGED: Was f"{base_name}.scenes.txt"
-        video_path + ".predictions.txt",  # CHANGED: Was f"{base_name}.predictions.txt"
-        video_path + ".vis.png"           # CHANGED: Was f"{base_name}.vis.png"
+        video_path + ".scenes.txt",
+        video_path + ".predictions.txt",
+        video_path + ".vis.png"
     ]
     for old_file_path in files_to_pre_cleanup:
         if os.path.exists(old_file_path):
@@ -119,31 +116,24 @@ def run_transnet_inference(video_path, transnet_script_path, model_dir, working_
         return None
 
     # --- 文件查找和移动逻辑 ---
-    # 目标路径：在 working_directory 中 (this uses base_name, which is correct for the final location)
     target_scenes_file_in_working_dir = os.path.join(working_directory, f"{base_name}.scenes.txt")
     target_predictions_file_in_working_dir = os.path.join(working_directory, f"{base_name}.predictions.txt")
 
-    # 原始视频目录中的实际路径 (transnetv2.py 默认输出到这里, using full video_path + extension)
-    # video_path already includes the full path to the video file, e.g., /path/to/myvideo.mp4
-    expected_scenes_file_in_original_dir = video_path + ".scenes.txt" # CHANGED
-    expected_predictions_file_in_original_dir = video_path + ".predictions.txt" # CHANGED
+    expected_scenes_file_in_original_dir = video_path + ".scenes.txt"
+    expected_predictions_file_in_original_dir = video_path + ".predictions.txt"
 
     scenes_file_found_path = None
 
-    # 1. 首先检查 working_directory (如果 transnetv2.py 被修改为输出到 CWD, or if already moved)
     if os.path.exists(target_scenes_file_in_working_dir):
         logger.info(f"Found scenes file directly in working directory: {target_scenes_file_in_working_dir}")
         scenes_file_found_path = target_scenes_file_in_working_dir
-    # 2. 如果不在 working_directory，检查原始视频目录 (transnetv2.py 的默认行为)
     elif os.path.exists(expected_scenes_file_in_original_dir):
         logger.info(f"Found scenes file in original video directory: {expected_scenes_file_in_original_dir}")
         try:
-            # 移动 .scenes.txt 到 working_directory (this also renames it to base_name.scenes.txt)
             shutil.move(expected_scenes_file_in_original_dir, target_scenes_file_in_working_dir)
             logger.info(f"Moved scenes file to: {target_scenes_file_in_working_dir}")
             scenes_file_found_path = target_scenes_file_in_working_dir
 
-            # 尝试移动 .predictions.txt (如果存在)
             if os.path.exists(expected_predictions_file_in_original_dir):
                 shutil.move(expected_predictions_file_in_original_dir, target_predictions_file_in_working_dir)
                 logger.info(f"Moved predictions file to: {target_predictions_file_in_working_dir}")
@@ -153,18 +143,20 @@ def run_transnet_inference(video_path, transnet_script_path, model_dir, working_
             return None
     else:
         logger.error(f"Scenes file not found in working directory ({target_scenes_file_in_working_dir}) "
-                     f"nor in original video directory ({expected_scenes_file_in_original_dir}).") # Log the path it actually checked
+                     f"nor in original video directory ({expected_scenes_file_in_original_dir}).")
         return None
 
     return scenes_file_found_path
-
-# ... (rest of the test_and_cut_video.py script) ...
 
 
 def get_total_frames(video_path):
     """Gets the total number of frames in a video."""
     cap = cv2.VideoCapture(video_path)
     if not cap.isOpened():
+        # Log OpenCV error if available (requires newer OpenCV versions for good messages)
+        # For older versions, this might not give much info.
+        # cv_error = cv2.getErrorMsg() if hasattr(cv2, 'getErrorMsg') else "OpenCV error"
+        # logger.error(f"Could not open video: {video_path}. OpenCV: {cv_error}")
         logger.error(f"Could not open video: {video_path}")
         return None
     total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
@@ -174,7 +166,8 @@ def get_total_frames(video_path):
 
 def parse_scenes_file(scenes_file_path, total_frames):
     """
-    Parses the .scenes.txt file.
+    Parses the .scenes.txt file which contains start and end frames for each shot,
+    one shot per line, space-separated.
     Returns a list of (start_frame, end_frame) tuples for each shot.
     """
     if not os.path.exists(scenes_file_path):
@@ -184,69 +177,62 @@ def parse_scenes_file(scenes_file_path, total_frames):
     shots = []
     try:
         with open(scenes_file_path, 'r', encoding='utf-8') as f:
-            raw_lines = f.readlines()
-            transition_frames = []
-            for line in raw_lines:
+            for line_number, line in enumerate(f, 1):
                 stripped_line = line.strip()
-                if stripped_line.isdigit():
-                    transition_frames.append(int(stripped_line))
-                elif stripped_line:
-                    logger.warning(f"Non-digit line found in scenes file '{scenes_file_path}': '{stripped_line}'")
+                if not stripped_line:  # Skip empty lines
+                    continue
+
+                parts = stripped_line.split()
+                if len(parts) == 2 and parts[0].isdigit() and parts[1].isdigit():
+                    start_frame = int(parts[0])
+                    end_frame = int(parts[1])  # This is the end frame of the shot (inclusive)
+
+                    # Validate frames against total_frames
+                    if start_frame < 0:
+                        logger.warning(
+                            f"Invalid start_frame {start_frame} < 0 in {scenes_file_path} line {line_number}. Clamping to 0.")
+                        start_frame = 0
+
+                    # end_frame from TransNetV2 is inclusive and 0-indexed.
+                    # If total_frames is N, valid frames are 0 to N-1.
+                    if end_frame >= total_frames and total_frames > 0:
+                        logger.warning(
+                            f"End_frame {end_frame} from scenes file is >= total_frames {total_frames} in {scenes_file_path} line {line_number}. Clamping to {total_frames - 1}.")
+                        end_frame = total_frames - 1
+                    elif total_frames == 0 and end_frame > 0:
+                        logger.warning(
+                            f"Invalid end_frame {end_frame} for video with 0 total_frames in {scenes_file_path} line {line_number}. Skipping shot.")
+                        continue
+                    elif total_frames == 0 and end_frame == 0 and start_frame == 0:  # Special case for 0-frame video if it somehow yields a (0,0) shot
+                        pass  # Allow (0,0) for a 0-frame video if that's a possible output
+
+                    if start_frame > end_frame:
+                        logger.warning(
+                            f"Invalid shot (start_frame {start_frame} > end_frame {end_frame}) in {scenes_file_path} line {line_number}. Skipping shot.")
+                        continue
+
+                    shots.append((start_frame, end_frame))
+                else:
+                    # This warning will catch lines that are not two integers.
+                    logger.warning(
+                        f"Malformed line in scenes file '{scenes_file_path}' line {line_number}: '{stripped_line}'. Expected two integers separated by space.")
+
     except Exception as e:
         logger.error(f"Error reading or parsing scenes file {scenes_file_path}: {e}")
         return []
 
-    if not transition_frames:
+    if not shots:
         logger.warning(
-            f"No valid transition frames found in scenes file: {scenes_file_path}. Assuming single shot for video.")
+            f"No valid shots derived from scenes file: {scenes_file_path}. Assuming single shot for the entire video.")
         if total_frames > 0:
             shots.append((0, total_frames - 1))
-        else:
-            logger.error(f"Total frames is {total_frames}, cannot create a single shot.")
-        return shots
-
-    transition_frames.sort()
-
-    if not transition_frames or transition_frames[0] != 0:
-        transition_frames.insert(0, 0)
-
-    unique_transition_frames = []
-    if transition_frames:
-        unique_transition_frames.append(transition_frames[0])
-        for frame in transition_frames[1:]:
-            if frame > unique_transition_frames[-1]:
-                unique_transition_frames.append(frame)
-    transition_frames = unique_transition_frames
-
-    for i in range(len(transition_frames)):
-        start_frame = transition_frames[i]
-        if start_frame >= total_frames and total_frames > 0:
-            logger.warning(
-                f"Start frame {start_frame} is beyond total frames {total_frames - 1}. Skipping remaining shots.")
-            break
-        if total_frames == 0 and start_frame > 0:
-            logger.warning(f"Start frame {start_frame} for a video with 0 total frames. Skipping.")
-            break
-
-        if i + 1 < len(transition_frames):
-            end_frame = transition_frames[i + 1] - 1
-        else:
-            end_frame = total_frames - 1
-
-        if end_frame >= total_frames and total_frames > 0:
-            end_frame = total_frames - 1
-
-        if end_frame >= start_frame and total_frames > 0:
-            shots.append((start_frame, end_frame))
-        elif total_frames > 0:
-            logger.warning(
-                f"Invalid shot detected or video has 0 frames: start_frame {start_frame}, end_frame {end_frame} (total_frames: {total_frames}). Skipping.")
-
-    if shots:
+        # If total_frames is 0, shots will remain empty, which is correct.
+    else:
+        # Sort shots by start frame, just in case they are not ordered in the file
+        shots.sort(key=lambda x: x[0])
         logger.info(
             f"Detected {len(shots)} shots for {os.path.basename(scenes_file_path)} (start_frame, end_frame_inclusive): {shots}")
-    else:
-        logger.warning(f"No shots were derived from {os.path.basename(scenes_file_path)}.")
+
     return shots
 
 
@@ -261,6 +247,12 @@ def cut_video_into_shots(video_path, shots, video_output_dir):
         start_frame = int(start_frame)
         end_frame = int(end_frame)
 
+        # Ensure end_frame is not less than start_frame for ffmpeg
+        if end_frame < start_frame:
+            logger.warning(
+                f"Skipping invalid shot for cutting: start_frame {start_frame}, end_frame {end_frame} for {video_basename}")
+            continue
+
         output_shot_filename = f"{video_basename}_shot_{i + 1:03d}.mp4"
         output_shot_path = os.path.join(video_output_dir, output_shot_filename)
 
@@ -268,21 +260,21 @@ def cut_video_into_shots(video_path, shots, video_output_dir):
 
         ffmpeg_command = [
             "ffmpeg",
-            "-loglevel", "error", # 只记录 ffmpeg 的错误信息
+            "-loglevel", "error",
             "-i", video_path,
             "-vf", f"select='between(n,{start_frame},{end_frame})',setpts=PTS-STARTPTS",
-            "-af", f"aselect='between(n,{start_frame},{end_frame})',asetpts=PTS-STARTPTS", # 应用于音频流
-            "-c:v", "libx264",      # 视频编码器
-            "-preset", "ultrafast", # 编码速度预设
-            "-crf", "23",           # 视频质量 (Constant Rate Factor)
-            "-c:a", "aac",          # 音频编码器
-            "-y",                   # 覆盖输出文件而不询问
+            "-af", f"aselect='between(n,{start_frame},{end_frame})',asetpts=PTS-STARTPTS",
+            "-c:v", "libx264",
+            "-preset", "ultrafast",
+            "-crf", "23",
+            "-c:a", "aac",
+            "-y",
             output_shot_path
         ]
 
         try:
             process = subprocess.Popen(ffmpeg_command, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            stdout, stderr = process.communicate(timeout=300) # ffmpeg 切割超时设置为5分钟
+            stdout, stderr = process.communicate(timeout=300)
 
             if process.returncode != 0:
                 logger.error(f"ffmpeg failed for shot {output_shot_filename}:")
@@ -308,15 +300,22 @@ def process_single_video(video_path, args, base_output_dir):
     logger.info(f"--- Starting processing for video: {video_path} ---")
     video_filename_stem = Path(video_path).stem
 
-    current_video_processing_dir = os.path.join(base_output_dir, video_filename_stem)
+    # Use absolute path for base_output_dir if it's relative, to avoid issues with cwd changes
+    abs_base_output_dir = os.path.abspath(base_output_dir)
+    current_video_processing_dir = os.path.join(abs_base_output_dir, video_filename_stem)
+
     if not os.path.exists(current_video_processing_dir):
         os.makedirs(current_video_processing_dir)
         logger.info(f"Created processing/output directory for this video: {current_video_processing_dir}")
 
     total_frames = get_total_frames(video_path)
-    if total_frames is None or total_frames == 0:
-        logger.error(f"Cannot process video {video_path} as it has no frames or could not be read.")
+    if total_frames is None:  # Allow 0-frame videos if they are valid but empty
+        logger.error(f"Could not read total frames for video {video_path}. Skipping.")
         return
+    if total_frames == 0:
+        logger.warning(f"Video {Path(video_path).name} has 0 frames. Skipping inference and cutting.")
+        return  # Skip further processing for 0-frame videos
+
     logger.info(f"Total frames in {Path(video_path).name}: {total_frames}")
 
     scenes_file_path = run_transnet_inference(video_path, args.transnet_script, args.model_dir,
@@ -328,11 +327,18 @@ def process_single_video(video_path, args, base_output_dir):
     shots = parse_scenes_file(scenes_file_path, total_frames)
     if not shots:
         logger.error(f"No shots detected or parsed for {video_path}. Skipping cutting.")
+        # Clean up the scenes file if it exists but resulted in no shots
+        if os.path.exists(scenes_file_path):
+            try:
+                os.remove(scenes_file_path)
+                logger.info(f"Removed scenes file as no shots were derived: {scenes_file_path}")
+            except OSError as e:
+                logger.error(f"Error removing scenes file {scenes_file_path}: {e}")
         return
 
     cut_video_into_shots(video_path, shots, current_video_processing_dir)
 
-    # 清理中间文件
+    # Clean up intermediate files
     if scenes_file_path and os.path.exists(scenes_file_path):
         try:
             os.remove(scenes_file_path)
@@ -358,10 +364,10 @@ def main():
     parser.add_argument("input_source", type=str,
                         help="Path to the input video file or a directory containing video files.")
     parser.add_argument("--transnet_script", type=str,
-                        default="inference/transnetv2.py", # 假设 transnetv2.py 在 inference 子目录
+                        default="inference/transnetv2.py",
                         help="Path to the TransNetV2 inference script.")
     parser.add_argument("--model_dir", type=str,
-                        default="inference/transnetv2-weights", # 假设模型权重也在 inference 子目录
+                        default="inference/transnetv2-weights",
                         help="Path to the TransNetV2 pre-trained model directory.")
     parser.add_argument("--output_dir", type=str,
                         default="output_video_shots",
@@ -372,11 +378,12 @@ def main():
 
     args = parser.parse_args()
 
-    # --- 配置日志文件输出 ---
-    # 确保日志文件处理器只添加一次
+    # --- Configure file logging ---
     root_logger = logging.getLogger()
+    # Ensure file handler is added only once
     if not any(isinstance(handler, logging.FileHandler) and
-               getattr(handler, 'baseFilename', None) == os.path.abspath(args.log_file) for handler in root_logger.handlers):
+               getattr(handler, 'baseFilename', None) == os.path.abspath(args.log_file) for handler in
+               root_logger.handlers):
         file_handler = logging.FileHandler(args.log_file, mode='a', encoding='utf-8')
         file_handler.setLevel(logging.INFO)
         formatter = logging.Formatter('%(asctime)s - %(levelname)s - %(filename)s:%(lineno)d - %(message)s',
@@ -411,14 +418,16 @@ def main():
         logger.warning("No video files found to process.")
         return
 
-    if not os.path.exists(args.output_dir):
-        os.makedirs(args.output_dir)
-        logger.info(f"Created base output directory: {args.output_dir}")
+    # Ensure the base output directory exists
+    abs_output_dir = os.path.abspath(args.output_dir)
+    if not os.path.exists(abs_output_dir):
+        os.makedirs(abs_output_dir)
+        logger.info(f"Created base output directory: {abs_output_dir}")
 
     logger.info(f"Processing {len(video_files_to_process)} video(s)...")
     for video_path in tqdm(video_files_to_process, desc="Overall Video Processing Progress", unit="video"):
         try:
-            process_single_video(video_path, args, args.output_dir)
+            process_single_video(video_path, args, abs_output_dir)
         except Exception as e:
             logger.error(f"Unhandled exception during processing of video {video_path}: {e}", exc_info=True)
 
