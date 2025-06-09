@@ -62,3 +62,21 @@ If found useful, please cite us;)
 ```shell
  python test_and_cut_video.py "C:\Users\Administrator\Desktop\new\高原高清"  --transnet_script "C:\Users\Administrator\PycharmProjects\transnetv2\inference\transnetv3.py" --model_dir "C:\Users\Administrator\PycharmProjects\transnetv2\inference\transnetv2-weights" --output_dir "./out" --log_file "my_processing_log.txt"
 ```
+
+- gpu macOS
+
+```shell
+python test_and_cut_video_gpu.py '/Users/zg/.mounty/118/bilibili_mp4/高原高清_1' --transnet_script "/Users/zg/PycharmProjects/TransNetV2/inference/transnetv3.py" --model_dir "/Users/zg/PycharmProjects/TransNetV2/inference/transnetv2-weights" --hwaccel videotoolbox --video_codec_gpu h264_videotoolbox
+```
+
+- gpu nvidia
+
+```shell
+python test_and_cut_video_gpu.py /Users/zg/.mounty/118/bilibili_mp4/高原高清_1 --hwaccel cuda --video_codec_gpu h264_nvenc
+```
+
+- call server predict
+
+```shell
+python test/test_and_cut_video_gpu.py /path/to/your/videos --nuclio_url http://<nuclio-ingress-ip>:<port>/transnetv2-processor/predict    
+```
