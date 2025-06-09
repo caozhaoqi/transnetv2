@@ -55,3 +55,10 @@ If found useful, please cite us;)
 - ACM Multimedia paper of the older version: [A Framework for Effective Known-item Search in Video](https://dl.acm.org/doi/abs/10.1145/3343031.3351046)
 
 - The older version paper: [TransNet: A deep network for fast detection of common shot transitions](https://arxiv.org/abs/1906.03363)
+
+
+### 视频处理 
+
+```shell
+ python test_and_cut_video.py "C:\Users\Administrator\Desktop\new\高原高清"  --transnet_script "C:\Users\Administrator\PycharmProjects\transnetv2\inference\transnetv3.py" --model_dir "C:\Users\Administrator\PycharmProjects\transnetv2\inference\transnetv2-weights" --output_dir "./out" --log_file "my_processing_log.txt"
+```

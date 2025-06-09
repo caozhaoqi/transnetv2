@@ -4,3 +4,4 @@ tensorflow
 ffmpeg-python
 pillow
 torch
+numpy
