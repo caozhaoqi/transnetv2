@@ -1,24 +1,12 @@
+# /Users/zg/PycharmProjects/TransNetV2/test/test_cut_video_server.py
 # -*- coding: utf-8 -*-
 """
-Time:     2025/6/9 15:26
-Author:   ZhaoQi Cao(Clara)
-Version:  V 1.0
-File:     test_cut_video_server.py
-date:     2025/6/9.py
-Describe: Write during the python at Tianjin
-GitHub link: https://github.com/caozhaoqi
-Blog link: https://caozhaoqi.github.io
-WeChat Official Account: 码间拾遗（Code Snippets）
-Power by macOS on Mac mini m4(2024)
-"""
-# -*- coding: utf-8 -*-
-"""
-Time:     2025/6/9 15:13  # Actual time
+Time:     2025/6/9 (实际时间)
 Author:   ZhaoQi Cao(Clara) & Gemini Code Assist
-Version:  V 1.7 # Nuclio integration for inference
-File:     test_and_cut_video_gpu.py
-date:     2025/6/9 # Actual date
-Describe: Process videos using TransNetV2 (via Nuclio) and cut them with optional ffmpeg GPU acceleration.
+Version:  V 2.2 # Add a dummy data field along with the file upload
+File:     test_cut_video_server.py
+date:     2025/6/9 (实际日期)
+Describe: Client script to upload videos to Nuclio for TransNetV2 inference.
 """
 import os
 import subprocess
@@ -30,10 +18,11 @@ from tqdm import tqdm
 import shutil
 import time
 import sys
-import json  # For Nuclio communication
-import requests  # For Nuclio communication
+import json
+import requests  # 确保已导入
+import mimetypes  # For guessing content type
 
-# --- 配置日志 ---
+# --- 日志配置 (与之前相同) ---
 logging.basicConfig(level=logging.INFO,
                     format='%(asctime)s - %(levelname)s - %(filename)s:%(lineno)d - %(message)s',
                     datefmt='%Y-%m-%d %H:%M:%S')
@@ -49,74 +38,98 @@ def find_video_files(input_dir, output_dir_to_skip=None):
     if output_dir_to_skip:
         normalized_output_skip_path = os.path.normpath(os.path.abspath(output_dir_to_skip))
 
-    for root, dirs, files in os.walk(input_dir):
+    for root, dirs, files_in_dir in os.walk(input_dir):  # Renamed 'files' to 'files_in_dir'
         current_root_abs = os.path.normpath(os.path.abspath(root))
         if normalized_output_skip_path and current_root_abs.startswith(normalized_output_skip_path):
             logger.debug(f"Skipping scan of output directory: {root}")
             dirs[:] = []
             continue
-        for file in files:
-            if file.startswith('.'):
+        for file_in_list in files_in_dir:
+            if file_in_list.startswith('.'):
                 continue
-            if any(file.lower().endswith(ext) for ext in SUPPORTED_VIDEO_EXTENSIONS):
-                video_files.append(os.path.join(root, file))
+            if any(file_in_list.lower().endswith(ext) for ext in SUPPORTED_VIDEO_EXTENSIONS):
+                video_files.append(os.path.join(root, file_in_list))
     logger.info(f"Found {len(video_files)} video file(s).")
     return video_files
 
 
-def run_transnet_inference_nuclio(video_path, nuclio_url, working_directory):
+def run_transnet_inference_nuclio_upload(video_path, nuclio_url, working_directory):
     """
-    Runs TransNetV2 inference by calling a Nuclio endpoint.
+    Uploads a video file to a Nuclio endpoint for TransNetV2 inference.
     Receives scene data and writes it to a '.scenes.txt' file.
     Returns the path to the '.scenes.txt' file and total frames from Nuclio.
     """
-    logger.info(f"Requesting TransNetV2 inference from Nuclio for: {video_path}")
-    video_filename = os.path.basename(video_path)
-    base_name = os.path.splitext(video_filename)[0]
+    original_video_filename = os.path.basename(video_path)
+    base_name = os.path.splitext(original_video_filename)[0]
     scenes_file_path = os.path.join(working_directory, f"{base_name}.scenes.txt")
 
-    # Ensure video_path is absolute, as Nuclio might be running in a different context
-    abs_video_path = os.path.abspath(video_path)
-    payload = {"video_path": abs_video_path}
+    logger.info(f"Uploading video '{original_video_filename}' to Nuclio for inference: {nuclio_url}")
 
     try:
-        # Increased timeout for potentially long inference tasks
-        response = requests.post(nuclio_url, json=payload, timeout=3600)
-        response.raise_for_status()  # Raise an exception for HTTP errors (4xx or 5xx)
+        with open(video_path, 'rb') as f_video:
+            # 'video_file' 是服务端 handler 期望的表单字段名
+            generic_filename_for_request = "video.mp4"  # Simple ASCII filename
+
+            # Dummy data field
+            dummy_data = {'info': 'test_upload'}
+
+            logger.debug(
+                f"Uploading (original: '{original_video_filename}') with part filename '{generic_filename_for_request}'. "
+                f"Letting 'requests' library infer Content-Type for the file part. Adding dummy data: {dummy_data}")
+
+            # Pass a 2-tuple (filename, file_object) to let requests infer Content-Type.
+            files = {'video_file': (generic_filename_for_request, f_video)}
+
+            # Send both files and data
+            response = requests.post(nuclio_url, files=files, data=dummy_data, timeout=3600)
+
+        response.raise_for_status()
 
         result = response.json()
         scenes_data = result.get('scenes')
-        total_frames_nuclio = result.get('total_frames_in_video')  # Get total frames from Nuclio
+        total_frames_nuclio = result.get('total_frames_in_video')
+
+        server_reported_filename = result.get('original_filename')
+        if server_reported_filename:
+            logger.info(f"Server processed file under the name: '{server_reported_filename}'")
 
         if scenes_data is None:
-            logger.error(f"Nuclio response for {video_filename} did not contain 'scenes' data. Response: {result}")
+            logger.error(
+                f"Nuclio response for {original_video_filename} (sent as {generic_filename_for_request}) "
+                f"did not contain 'scenes' data. Response: {result}")
             return None, None
 
-        # Write the scenes data to a local file for compatibility with parse_scenes_file
-        with open(scenes_file_path, 'w', encoding='utf-8') as f:
+        with open(scenes_file_path, 'w', encoding='utf-8') as f_scenes:
             for start_frame, end_frame in scenes_data:
-                f.write(f"{start_frame} {end_frame}\n")
+                f_scenes.write(f"{start_frame} {end_frame}\n")
 
-        logger.info(f"Successfully received and wrote scenes from Nuclio for {video_filename} to {scenes_file_path}")
+        logger.info(
+            f"Successfully received and wrote scenes from Nuclio for {original_video_filename} "
+            f"(sent as {generic_filename_for_request}) to {scenes_file_path}")
         return scenes_file_path, total_frames_nuclio
 
     except requests.exceptions.Timeout:
-        logger.error(f"Nuclio request timed out for {video_filename} after 3600 seconds.")
+        logger.error(f"Nuclio request timed out for {original_video_filename} after 3600 seconds.")
         return None, None
     except requests.exceptions.RequestException as e:
-        logger.error(f"Nuclio request failed for {video_filename}: {e}")
+        logger.error(f"Nuclio request failed for {original_video_filename}: {e}")
         if hasattr(e, 'response') and e.response is not None:
             logger.error(f"Nuclio response content: {e.response.text}")
         return None, None
     except json.JSONDecodeError:
         logger.error(
-            f"Failed to decode JSON response from Nuclio for {video_filename}. Response: {response.text if 'response' in locals() else 'No response object'}")
+            f"Failed to decode JSON response from Nuclio for {original_video_filename}. Response: {response.text if 'response' in locals() else 'No response object'}")
+        return None, None
+    except FileNotFoundError:
+        logger.error(f"Video file not found locally for upload: {video_path}")
         return None, None
     except Exception as e:
-        logger.error(f"An unexpected error occurred during Nuclio inference for {video_filename}: {e}", exc_info=True)
+        logger.error(f"An unexpected error occurred during Nuclio inference for {original_video_filename}: {e}",
+                     exc_info=True)
         return None, None
 
 
+# --- get_total_frames function (no changes) ---
 def get_total_frames(video_path):
     cap = cv2.VideoCapture(video_path)
     if not cap.isOpened():
@@ -127,6 +140,7 @@ def get_total_frames(video_path):
     return total_frames
 
 
+# --- parse_scenes_file function (no changes) ---
 def parse_scenes_file(scenes_file_path, total_frames_from_video):
     if not os.path.exists(scenes_file_path):
         logger.error(f"Scenes file not found for parsing: {scenes_file_path}")
@@ -175,6 +189,7 @@ def parse_scenes_file(scenes_file_path, total_frames_from_video):
     return shots
 
 
+# --- cut_video_into_shots function (no changes) ---
 def cut_video_into_shots(video_path, shots, video_output_dir, padding_ms=500,
                          hwaccel=None, video_codec_gpu=None):
     video_basename = Path(video_path).stem
@@ -267,16 +282,18 @@ def cut_video_into_shots(video_path, shots, video_output_dir, padding_ms=500,
     logger.info(f"Finished cutting shots for video: {video_basename}")
 
 
+# --- main execution block (no changes) ---
 if __name__ == "__main__":
     overall_start_time = time.perf_counter()
 
     parser = argparse.ArgumentParser(
-        description="Process videos using TransNetV2 (via Nuclio) to detect shot boundaries and cut them.")
+        description="Uploads videos to Nuclio for TransNetV2 inference and then cuts them locally.")
     parser.add_argument("input_source", help="Path to a directory containing video files to process.")
-    parser.add_argument("--nuclio_url", required=True, help="URL of the TransNetV2 Nuclio function endpoint.")
-    parser.add_argument("--output_dir", default="./r_gpu_nuclio_output",
+    parser.add_argument("--nuclio_url", default="http://192.168.10.158:32775/",
+                        help="URL of the TransNetV2 Nuclio function endpoint (e.g., http://<nuclio-ip>:<port>/project/function).")
+    parser.add_argument("--output_dir", default="./r_video_cuts_from_nuclio",
                         help="Base directory to output processed videos.")
-    parser.add_argument("--log_file", default="my_processing_gpu_nuclio_log.txt", help="Path to the log file.")
+    parser.add_argument("--log_file", default="video_processing_client_log.txt", help="Path to the log file.")
     parser.add_argument("--padding_ms", type=int, default=500,
                         help="Amount in ms to REDUCE from start/end of each shot. Default 500ms.")
     parser.add_argument("--hwaccel", default=None, help="ffmpeg hardware acceleration for DECODING.")
@@ -305,7 +322,7 @@ if __name__ == "__main__":
     except Exception as e:
         logger.error(f"Failed to set up file logging to {log_file_path}: {e}. Logging to console only.")
 
-    logger.info("GPU Accelerated Script with Nuclio Inference started.")
+    logger.info("Video Processing Client (with Nuclio Upload) Started.")
     logger.info(f"Arguments: {args}")
 
     timings = {
@@ -334,7 +351,7 @@ if __name__ == "__main__":
     if not video_files:
         logger.warning("No video files found to process.")
     else:
-        logger.info(f"Processing {len(video_files)} video(s) using Nuclio: {args.nuclio_url}")
+        logger.info(f"Processing {len(video_files)} video(s) by uploading to Nuclio: {args.nuclio_url}")
         if args.hwaccel: logger.info(f"Using ffmpeg DECODING hardware acceleration: {args.hwaccel}")
         if args.video_codec_gpu: logger.info(f"Using GPU video ENCODER for ffmpeg: {args.video_codec_gpu}")
 
@@ -344,7 +361,7 @@ if __name__ == "__main__":
             video_basename = Path(video_path).stem
             logger.info(f"--- Starting processing for video: {video_path} ---")
 
-            video_processing_dir = os.path.join(args.output_dir, f"{video_basename}_processing_temp")
+            video_processing_dir = os.path.join(args.output_dir, f"{video_basename}_scenes_temp")
             video_final_output_dir = os.path.join(args.output_dir, video_basename)
             os.makedirs(video_processing_dir, exist_ok=True)
             os.makedirs(video_final_output_dir, exist_ok=True)
@@ -358,7 +375,7 @@ if __name__ == "__main__":
                         logger.warning(f"Could not remove old shot {item}: {e}")
 
             get_frames_start_time = time.perf_counter()
-            total_frames_cv2 = get_total_frames(video_path)  # Get frames locally for cutting validation
+            total_frames_cv2 = get_total_frames(video_path)
             get_frames_time = time.perf_counter() - get_frames_start_time
             timings["get_total_frames_times"].append(get_frames_time)
             logger.info(f"Time for get_total_frames (local cv2) for {video_basename}: {get_frames_time:.2f}s.")
@@ -369,12 +386,12 @@ if __name__ == "__main__":
             logger.info(f"Total frames (local cv2) in {os.path.basename(video_path)}: {total_frames_cv2}")
 
             transnet_start_time = time.perf_counter()
-            scenes_file, total_frames_nuclio = run_transnet_inference_nuclio(
+            scenes_file, total_frames_nuclio = run_transnet_inference_nuclio_upload(
                 video_path, args.nuclio_url, video_processing_dir
             )
             transnet_time = time.perf_counter() - transnet_start_time
             timings["run_transnet_inference_times"].append(transnet_time)
-            logger.info(f"Time for Nuclio TransNet inference for {video_basename}: {transnet_time:.2f}s.")
+            logger.info(f"Time for Nuclio TransNet inference (with upload) for {video_basename}: {transnet_time:.2f}s.")
             if total_frames_nuclio is not None:
                 logger.info(f"Total frames reported by Nuclio/TransNet for {video_basename}: {total_frames_nuclio}")
 
@@ -383,8 +400,6 @@ if __name__ == "__main__":
                 if os.path.exists(video_processing_dir): shutil.rmtree(video_processing_dir)
                 continue
 
-            # Use total_frames_cv2 for parsing and cutting, as it's from the source video directly.
-            # total_frames_nuclio is good for cross-checking.
             parse_scenes_start_time = time.perf_counter()
             shots = parse_scenes_file(scenes_file, total_frames_cv2)
             parse_scenes_time = time.perf_counter() - parse_scenes_start_time
@@ -403,7 +418,7 @@ if __name__ == "__main__":
 
             if os.path.exists(video_processing_dir):
                 shutil.rmtree(video_processing_dir)
-                logger.info(f"Cleaned up temporary directory: {video_processing_dir}")
+                logger.info(f"Cleaned up temporary scenes directory: {video_processing_dir}")
 
             video_processing_time = time.perf_counter() - video_processing_start_time
             timings["per_video_processing_times"].append(video_processing_time)
@@ -418,23 +433,23 @@ if __name__ == "__main__":
     overall_end_time = time.perf_counter()
     timings["total_script_time"] = overall_end_time - overall_start_time
 
-    logger.info("--- BENCHMARK SUMMARY (NUCLIO) ---")
+    logger.info("--- BENCHMARK SUMMARY (NUCLIO UPLOAD) ---")
     logger.info(f"Total script execution time: {timings['total_script_time']:.2f} seconds.")
     logger.info(f"Time for finding video files: {timings['find_video_files_time']:.2f} seconds.")
     logger.info(f"Number of videos processed: {timings['videos_processed']}")
-    if timings["get_total_frames_times"]:
+    if timings["get_total_frames_times"] and timings["videos_processed"] > 0:
         avg_get_frames = sum(timings["get_total_frames_times"]) / len(timings["get_total_frames_times"])
         logger.info(f"Average time for get_total_frames (local) per video: {avg_get_frames:.2f} seconds.")
-    if timings["run_transnet_inference_times"]:
+    if timings["run_transnet_inference_times"] and timings["videos_processed"] > 0:
         avg_transnet = sum(timings["run_transnet_inference_times"]) / len(timings["run_transnet_inference_times"])
-        logger.info(f"Average time for run_transnet_inference (Nuclio) per video: {avg_transnet:.2f} seconds.")
-    if timings["parse_scenes_file_times"]:
+        logger.info(f"Average time for run_transnet_inference (Nuclio Upload) per video: {avg_transnet:.2f} seconds.")
+    if timings["parse_scenes_file_times"] and timings["videos_processed"] > 0:
         avg_parse_scenes = sum(timings["parse_scenes_file_times"]) / len(timings["parse_scenes_file_times"])
         logger.info(f"Average time for parse_scenes_file per video: {avg_parse_scenes:.2f} seconds.")
-    if timings["cut_video_into_shots_times"]:
+    if timings["cut_video_into_shots_times"] and timings["videos_processed"] > 0:
         avg_cut_video = sum(timings["cut_video_into_shots_times"]) / len(timings["cut_video_into_shots_times"])
         logger.info(f"Average time for cut_video_into_shots per video: {avg_cut_video:.2f} seconds.")
-    if timings["per_video_processing_times"]:
-        avg_per_video = sum(timings["per_video_processing_times"]) / len(timings["per_video_processing_times"])
+    if timings["per_video_processing_times"] and timings["videos_processed"] > 0:
+        avg_per_video = sum(timings["per_video_processing_times"]) / timings["videos_processed"]
         logger.info(f"Average total processing time per video: {avg_per_video:.2f} seconds.")
     logger.info("All processing complete.")
