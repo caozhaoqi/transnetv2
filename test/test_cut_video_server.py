@@ -289,7 +289,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         description="Uploads videos to Nuclio for TransNetV2 inference and then cuts them locally.")
     parser.add_argument("input_source", help="Path to a directory containing video files to process.")
-    parser.add_argument("--nuclio_url", default="http://192.168.10.158:32775/",
+    parser.add_argument("--nuclio_url", default="http://192.168.10.158:32780/",
                         help="URL of the TransNetV2 Nuclio function endpoint (e.g., http://<nuclio-ip>:<port>/project/function).")
     parser.add_argument("--output_dir", default="./r_video_cuts_from_nuclio",
                         help="Base directory to output processed videos.")

@@ -78,5 +78,5 @@ python test_and_cut_video_gpu.py /Users/zg/.mounty/118/bilibili_mp4/高原高清
 - call server predict
 
 ```shell
-python test/test_and_cut_video_gpu.py /Users/zg/.mounty/118/bilibili_mp4/高原高清_1
+python test_cut_video_server.py /Users/zg/.mounty/118/bilibili_mp4/高原高清_1
 ```
