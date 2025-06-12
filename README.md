@@ -80,3 +80,28 @@ python test_and_cut_video_gpu.py /Users/zg/.mounty/118/bilibili_mp4/高原高清
 ```shell
 python test_cut_video_server.py /Users/zg/.mounty/118/bilibili_mp4/高原高清_1
 ```
+
+- detect tran
+
+```shell
+python process_videos_flexible_inference.py /Users/zg/.mounty/118/bilibili_mp4/高原高清_1
+
+# local
+python process_videos_flexible_inference.py /Volumes/shared/样例/0527特效样例/test \
+        --output_dir ./categorized_output_local \
+        --inference_mode local \
+        --transnet_script_local /Users/zg/PycharmProjects/transnetv2/inference/transnetv3.py \
+        --model_dir_local /Users/zg/PycharmProjects/transnetv2/inference/transnetv2-weights \
+        --log_file ./local_detection.log
+    
+
+
+# server
+
+python process_videos_flexible_inference.py /Volumes/shared/样例/0527特效样例/test \
+          --output_dir ./categorized_output_server \
+          --inference_mode server \
+          --nuclio_url http://192.168.10.158:32780/ \
+          --log_file ./server_detection.log
+    
+```
